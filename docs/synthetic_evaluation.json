@@ -1,0 +1,66 @@
+{
+  "experiment": "synthetic held-out classification",
+  "dataset": {
+    "generator": "generate_maternal_dataset",
+    "rows": 1500,
+    "seed": 42,
+    "classes": [
+      "high risk",
+      "low risk",
+      "mid risk"
+    ],
+    "labels": "illustrative rule-derived tiers from generated features",
+    "class_counts": {
+      "mid risk": 653,
+      "low risk": 641,
+      "high risk": 206
+    }
+  },
+  "split": {
+    "train_rows": 1200,
+    "test_rows": 300,
+    "test_fraction": 0.2,
+    "random_state": 42,
+    "stratified_by": "RiskLevel"
+  },
+  "model": "XGBClassifier",
+  "metrics": {
+    "high risk": {
+      "precision": 0.9354838709677419,
+      "recall": 0.7073170731707317,
+      "f1-score": 0.8055555555555556,
+      "support": 41.0
+    },
+    "low risk": {
+      "precision": 0.984251968503937,
+      "recall": 0.9765625,
+      "f1-score": 0.9803921568627452,
+      "support": 128.0
+    },
+    "mid risk": {
+      "precision": 0.8943661971830986,
+      "recall": 0.9694656488549618,
+      "f1-score": 0.9304029304029305,
+      "support": 131.0
+    },
+    "accuracy": 0.9366666666666666,
+    "macro avg": {
+      "precision": 0.9380340122182592,
+      "recall": 0.8844484073418979,
+      "f1-score": 0.9054502142737437,
+      "support": 300.0
+    },
+    "weighted avg": {
+      "precision": 0.9383368750305575,
+      "recall": 0.9366666666666666,
+      "f1-score": 0.9346691924633102,
+      "support": 300.0
+    }
+  },
+  "limitations": [
+    "The held-out rows are synthetic and come from the same generator as training.",
+    "Targets are derived from illustrative rules using generated input features.",
+    "These results measure recovery of those synthetic rules, not clinical outcomes or safety.",
+    "The evaluation is not evidence of real-world or external validity."
+  ]
+}
